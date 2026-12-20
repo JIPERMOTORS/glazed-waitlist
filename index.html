@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glazed — Try Nail Designs on Your Real Hand Before Your Salon Appointment</title>
+  <meta name="description" content="Scroll real nail inspo, try chrome, French, cat-eye, and custom nail art live on your own hand with AR camera try-on, and discover local salons near you. Join the iOS waitlist." />
+  <meta name="theme-color" content="#FFF9F7" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Glazed — Live AR Nail Try-On for iOS" />
+  <meta property="og:description" content="Try nail designs on your real hand before your salon appointment. Join the free early-access waitlist." />
+  <meta property="og:image" content="assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Glazed — Live AR Nail Try-On for iOS" />
+  <meta name="twitter:description" content="Try nail designs on your real hand before your salon appointment. Join the free early-access waitlist." />
+  <meta name="twitter:image" content="assets/og-preview.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Top Nav -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark" aria-label="Glazed home">glazed</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#screens">Preview</a>
+        <a href="#salons">For Salons</a>
+        <a href="#waitlist" class="btn btn-sm btn-primary">Join Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            iOS Early Access &middot; Starting in Los Angeles
+          </div>
+
+          <h1>
+            Try nail designs on your <span class="serif-accent">real hand</span> before your salon appointment.
+          </h1>
+
+          <p class="hero-sub">
+            Scroll real nail sets, point your camera at your hand to preview chrome, French, cat-eye, and custom art live on your own nails, and find salons nearby.
+          </p>
+
+          <!-- Waitlist Signup Card -->
+          <div class="waitlist-card" id="waitlist">
+            <div class="role-toggle" role="tablist" aria-label="Who are you joining as?">
+              <button type="button" class="role-btn active" data-role="user" role="tab" aria-selected="true">
+                I want the app
+              </button>
+              <button type="button" class="role-btn" data-role="salon" role="tab" aria-selected="false">
+                I'm a salon / nail tech
+              </button>
+            </div>
+
+            <form id="waitlist-form" class="waitlist-form" novalidate>
+              <div class="input-row">
+                <label class="sr-only" for="waitlist-email">Email address</label>
+                <input
+                  id="waitlist-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  placeholder="Enter your email for early access"
+                  required
+                />
+                <label class="sr-only" for="waitlist-zip">ZIP code (optional)</label>
+                <input
+                  id="waitlist-zip"
+                  name="zip_code"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  pattern="[0-9]{5}"
+                  placeholder="ZIP (opt.)"
+                  title="Optional 5-digit US ZIP code"
+                  class="zip-input"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="waitlist-submit">
+                <span class="btn-label">Join the Free iOS Waitlist</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+
+              <p class="form-note" id="form-note">
+                Free on iOS &middot; No spam &middot; Just your early invite when TestFlight opens.
+              </p>
+
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+
+            <div class="share-row" id="share-row" hidden>
+              <p class="share-prompt">Know someone who takes 20 minutes to pick a nail color?</p>
+              <button type="button" class="btn btn-ghost btn-sm" id="share-btn">
+                Share Glazed with a friend
+              </button>
+            </div>
+          </div>
+
+          <ul class="trust-strip" aria-label="Highlights">
+            <li>Live AR hand try-on</li>
+            <li>Real nail inspo feed</li>
+            <li>Local LA salon discovery</li>
+          </ul>
+        </div>
+
+        <!-- Interactive iPhone Showcase -->
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <div class="phone-frame" aria-label="Glazed iOS app preview">
+              <div class="phone-screen">
+                <img
+                  id="phone-img"
+                  src="assets/screen-feed.webp"
+                  alt="Glazed iOS feed showing pearlescent chrome, classic French, milky nudes, and burgundy cat-eye nail sets"
+                  width="720"
+                  height="1562"
+                />
+                <video
+                  id="phone-video"
+                  src="assets/glazed-tour.mp4"
+                  playsinline
+                  muted
+                  loop
+                  preload="metadata"
+                  hidden
+                ></video>
+              </div>
+            </div>
+
+            <div class="screen-switcher" role="tablist" aria-label="App screen preview">
+              <button type="button" class="switch-pill active" data-mode="image" data-src="assets/screen-feed.webp" data-alt="Glazed nail inspiration feed">
+                Feed
+              </button>
+              <button type="button" class="switch-pill" data-mode="image" data-src="assets/screen-tryon.webp" data-alt="Glazed AR Try-On design picker">
+                AR Try-On
+              </button>
+              <button type="button" class="switch-pill" data-mode="image" data-src="assets/screen-detail.webp" data-alt="Glazed nail design detail view with Try it on button">
+                Design
+              </button>
+              <button type="button" class="switch-pill" data-mode="image" data-src="assets/screen-salons.webp" data-alt="Glazed local salons near Tarzana 91356">
+                Salons
+              </button>
+              <button type="button" class="switch-pill pill-video" data-mode="video">
+                &#9654; Tour
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">How Glazed Works</span>
+          <h2>From inspo to chair, <span class="serif-accent">zero guesswork.</span></h2>
+          <p>Stop wondering if that Pinterest set will actually look good on your nail shape or skin tone.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Scroll real nail sets</h3>
+            <p>Browse pearlescent chrome, classic French, milky nudes, burgundy cat-eye, and hand-painted florals—filtered by style and shape.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Try it on your own hand</h3>
+            <p>Tap <strong>Try it on</strong>, point your iPhone camera at your hand, and preview the design live on your real nails before you commit.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Find a salon near you</h3>
+            <p>Discover independent nail salons and nail artists nearby—starting in Tarzana, Encino, Woodland Hills, Sherman Oaks, and greater LA.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Viral Features Highlight (v2) -->
+    <section class="section section-viral" id="viral-features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Made to Share</span>
+          <h2>Even more ways to pick your <span class="serif-accent">next set.</span></h2>
+          <p>Built for the group chat, your TikTok comments, and the chair at your salon.</p>
+        </div>
+
+        <div class="viral-grid">
+          <article class="viral-card">
+            <div class="viral-top">
+              <span class="viral-icon" aria-hidden="true">&#127919;</span>
+              <span class="viral-badge">Fan Favorite</span>
+            </div>
+            <h3>Spin the Nail Wheel</h3>
+            <p>Indecisive before your appointment? Spin for a random vibe, shape, and finish—then try the winner live on your hand.</p>
+          </article>
+
+          <article class="viral-card">
+            <div class="viral-top">
+              <span class="viral-icon" aria-hidden="true">&#128133;</span>
+              <span class="viral-badge">Salon Ready</span>
+            </div>
+            <h3>Show My Nail Tech Card</h3>
+            <p>Export a clean full-screen reference card with your inspo photo, nail shape, and finish notes to show right at the chair.</p>
+          </article>
+
+          <article class="viral-card">
+            <div class="viral-top">
+              <span class="viral-icon" aria-hidden="true">&#9878;</span>
+              <span class="viral-badge">Group Vote</span>
+            </div>
+            <h3>Left vs. Right Vote</h3>
+            <p>Torn between two sets? Drop them side by side and let your friends or followers vote before you book.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real App Gallery -->
+    <section class="section section-tinted" id="screens">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Inside the iOS App</span>
+          <h2>Built for real sets, <span class="serif-accent">not stock mockups.</span></h2>
+          <p>Real screenshots from our iOS build—swipe through the feed, AR picker, design view, and local salon directory.</p>
+        </div>
+
+        <div class="gallery-strip">
+          <figure class="gallery-item">
+            <div class="mini-phone">
+              <img src="assets/screen-feed.webp" alt="Glazed For You feed" loading="lazy" width="720" height="1562" />
+            </div>
+            <figcaption>
+              <strong>Curated Nail Feed</strong>
+              <span>Trending chrome, French, nudes &amp; cat-eye looks</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <div class="mini-phone">
+              <img src="assets/screen-tryon.webp" alt="Glazed Try On picker" loading="lazy" width="720" height="1562" />
+            </div>
+            <figcaption>
+              <strong>Instant AR Try-On</strong>
+              <span>Pick any style and point your camera at your hand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <div class="mini-phone">
+              <img src="assets/screen-detail.webp" alt="Glazed post detail screen" loading="lazy" width="720" height="1562" />
+            </div>
+            <figcaption>
+              <strong>Save &amp; Try Any Detail</strong>
+              <span>See tags, nail shape, and one-tap Try it on</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <div class="mini-phone">
+              <img src="assets/screen-salons.webp" alt="Glazed local salons screen" loading="lazy" width="720" height="1562" />
+            </div>
+            <figcaption>
+              <strong>Nearby Salons</strong>
+              <span>Local LA &amp; Valley salons right under every look</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Salons Callout -->
+    <section class="section" id="salons">
+      <div class="container">
+        <div class="salon-banner">
+          <div class="salon-banner-copy">
+            <span class="section-kicker">For Nail Salons &amp; Independent Techs</span>
+            <h2>Get featured in Glazed for free at launch.</h2>
+            <p>
+              We're onboarding founding nail salons and independent nail artists in <strong>Tarzana (91356), Encino, Woodland Hills, Sherman Oaks, and Los Angeles</strong>. Get placed directly in front of local clients right after they try on their next set.
+            </p>
+          </div>
+          <div class="salon-banner-action">
+            <button type="button" class="btn btn-primary" id="salon-cta-btn">
+              Claim Free Founding Salon Spot
+            </button>
+            <span class="salon-subnote">Zero cost for founding LA salons</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-compact" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="section-kicker">Quick Answers</span>
+          <h2>Before you join</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is Glazed free to use?</summary>
+            <p>Yes—downloading Glazed, browsing nail inspo, and using the live AR try-on camera are completely free.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When does early access open?</summary>
+            <p>We're rolling out iOS TestFlight invites to waitlist members first, starting with users and salons in the Los Angeles area.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which phones are supported?</summary>
+            <p>Glazed is launching first on iOS (iPhone). Join the waitlist with your email to be notified as soon as your invite is ready.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can my nail salon get featured?</summary>
+            <p>Select "I'm a salon / nail tech" in the waitlist form above and enter your email and ZIP code. We'll reach out with free founding salon placement details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">glazed</span>
+        <p>Try nail designs on your real hand before your salon appointment.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Launching on iOS &middot; Los Angeles, CA</span>
+        <a href="#waitlist">Back to waitlist &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
